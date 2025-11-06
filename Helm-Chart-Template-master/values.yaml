@@ -1,0 +1,45 @@
+mysql:
+  image: mysql:8.0
+  storage: 5Gi
+  rootPassword: root
+  database: ecommerce
+
+backend:
+  image: srithar1234/ecommerce-backend1:v1
+  replicas: 2
+  port: 8080
+  nodePort: 30083
+
+frontend:
+  image: srithar1234/ecommerce-frontend1:v1
+  replicas: 2
+  port: 8080
+ # -------------------------------
+# values.yaml for Travel Booking System
+# -------------------------------
+
+frontend:
+  enabled: true
+  name: travel-frontend
+  image:
+    repository: travel-frontend
+    tag: "1.0"
+  service:
+    type: ClusterIP
+    port: 80
+  containerPort: 80
+
+backend:
+  enabled: true
+  name: travel-backend
+  image:
+    repository: travel-backend
+    tag: "1.0"
+  service:
+    type: ClusterIP
+    port: 5000
+  containerPort: 5000
+
+ingress:
+  enabled: true
+  host: travel.local
